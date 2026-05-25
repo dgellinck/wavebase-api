@@ -2,7 +2,8 @@ from motor.motor_asyncio import AsyncIOMotorClient
 from dotenv import load_dotenv
 import os
 
-load_dotenv()
+load_dotenv('.env.shared')
+load_dotenv('.env.secret')
 
 MONGO_URL = os.getenv("MONGO_URL")
 DB_NAME = os.getenv("DB_NAME")
