@@ -2,3 +2,7 @@ fastapi
 uvicorn
 motor
 python-dotenv
+passlib
+python-jose
+pydantic
+pydantic[email]
