@@ -10,9 +10,8 @@ router = APIRouter(
 
 @router.post("/")
 async def create_country(country: CountryCreate):
-
     created_country = await CountryManager.create_country(
-        country.model_dump()
+        country
     )
 
     return created_country
@@ -20,7 +19,11 @@ async def create_country(country: CountryCreate):
 
 @router.get("/")
 async def get_countries():
-
     countries = await CountryManager.get_countries()
 
     return countries
+
+
+@router.delete("/{country_id}")
+async def delete_country(country_id: str):
+    return await CountryManager.delete_country(country_id)
